@@ -37,7 +37,7 @@ def validate_image_path(path: Path) -> None:
     value = path.read_text(encoding="utf-8").strip()
     directory = re.compile(
         r"/(?:usr/(?:local/(?:s?bin|cuda(?:-[0-9.]+)?/bin|nvidia/bin)|s?bin)"
-        r"|s?bin|opt/(?:venv|conda)/bin|root/\.(?:local|cargo)/bin)"
+        r"|s?bin|opt/(?:venv|conda|sglang)/bin|root/\.(?:local|cargo)/bin)"
     )
     if len(value) > 8192 or not value or any(
         not directory.fullmatch(item)

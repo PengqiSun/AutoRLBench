@@ -94,7 +94,7 @@ def worker_argv(control, request, name, inputs, output, *, image_env=None):
     script = "set -e\nrm -rf -- /outputs\nmkdir -p /workspace /outputs /tmp/worker-home /tmp/worker-tmp\npython3 -I -c " + shlex.quote(guard) + " || exit 96\n"
     script += "cd " + shlex.quote(request["cwd"]) + "\nexec /usr/bin/env -i "
     script += shlex.join([*(key + "=" + value for key, value in environment.items()), *request["command"]])
-    argv += [control["image"], "-i", "PATH=/opt/venv/bin:/opt/conda/bin:/usr/local/bin:/usr/bin:/bin",
+    argv += [control["image"], "-i", "PATH=" + DEFAULT_PATH,
              "/bin/bash", "--noprofile", "--norc", "-c", script]
     return argv
 

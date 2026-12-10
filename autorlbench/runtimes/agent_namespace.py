@@ -23,7 +23,7 @@ import threading
 import platform
 
 # Agent-visible paths are independent of every operator, task and cache name.
-SYSTEM_TREES = ("/usr", "/opt/venv", "/opt/conda", "/opt/nvidia", "/opt/cuda", "/lib", "/lib64", "/bin", "/sbin")
+SYSTEM_TREES = ("/usr", "/opt/venv", "/opt/conda", "/opt/sglang", "/opt/nvidia", "/opt/cuda", "/lib", "/lib64", "/bin", "/sbin")
 ETC_INPUTS = ("ld.so.cache", "ld.so.conf", "ld.so.conf.d", "ssl", "pki", "ca-certificates",
               "nsswitch.conf", "localtime", "timezone", "alternatives", "OpenCL", "vulkan")
 ENV_KEYS = frozenset({
@@ -278,7 +278,7 @@ def agent_environment(environ: dict[str, str], cli_names: list[str]) -> dict[str
     result.update({
         "PATH": ":".join([*("/agent-tools/" + name for name in cli_names),
                           *("/agent-tools/" + name + "/bin" for name in cli_names),
-                          "/opt/venv/bin", "/usr/local/cuda/bin", "/usr/local/bin", "/usr/bin", "/bin"]),
+                          "/opt/venv/bin", "/opt/sglang/bin", "/usr/local/cuda/bin", "/usr/local/bin", "/usr/bin", "/bin"]),
         # A temporary path can still carry the task/cache name.  CLI homes are
         # staged separately below, so keep the process HOME completely fixed.
         "HOME": "/tmp/home",
@@ -303,7 +303,7 @@ def private_runtime_links(root: Path, forbidden: list[Path]) -> list[Path]:
     """Find system wrappers/links that must not cross the neutral root."""
     prefixes = tuple(str(path) for path in forbidden)
     private = []
-    safe = ("/usr/", "/opt/venv/", "/opt/conda/", "/opt/nvidia/", "/opt/cuda/", "/lib/", "/lib64/",
+    safe = ("/usr/", "/opt/venv/", "/opt/conda/", "/opt/sglang/", "/opt/nvidia/", "/opt/cuda/", "/lib/", "/lib64/",
             "/bin/", "/sbin/", "/etc/", "/dev/", "/proc/", "/sys/", "/var/")
     def fail(error: OSError) -> None:
         raise RuntimeError(f"cannot inspect runtime path {root}") from error
